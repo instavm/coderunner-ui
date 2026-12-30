@@ -16,7 +16,7 @@ const ChatContext = createContext<ChatContextType | undefined>(undefined);
 
 
 export const ChatProvider = ({ children }) => {
-  const [model, _setModel] = useState<ModelOptions>("openai/gpt-4o");
+  const [model, _setModel] = useState<ModelOptions>("ollama/deepseek-r1:8b");
   const [apiKey, _setApiKey] = useState<string>("");
 
   // on mount: load saved settings
@@ -28,20 +28,6 @@ export const ChatProvider = ({ children }) => {
       _setApiKey(keys[stored.model]);
     }
   }, []);
-
-  // save whenever model changes
-  useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem("chatSettings") || "{}");
-    const keys = stored.apiKeysByProvider || {};
-    localStorage.setItem(
-      "chatSettings",
-      JSON.stringify({
-        ...stored,
-        model,
-        apiKeysByProvider: keys
-      })
-    );
-  }, [model]);
 
   // wrapper that updates state + persists this provider’s key
   const setApiKey = (key: string) => {
@@ -61,6 +47,7 @@ export const ChatProvider = ({ children }) => {
   // load any saved key for the newly selected model
   const stored = JSON.parse(localStorage.getItem("chatSettings") || "{}");
   const keys = stored.apiKeysByProvider || {};
+  localStorage.setItem("chatSettings", JSON.stringify({ ...stored, model: m }));
   _setApiKey(keys[m] || "");
 };
 
