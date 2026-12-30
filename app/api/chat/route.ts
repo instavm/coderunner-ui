@@ -148,6 +148,7 @@ export async function POST(req: Request) {
     const selectedModel = selectModelProvider(model, apiKey||'');
     const result = streamText({
         model: selectedModel,
+        abortSignal: req.signal,
         messages,
         maxSteps: 100,
         toolCallStreaming: true,
