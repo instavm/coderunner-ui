@@ -16,7 +16,7 @@ const ChatContext = createContext<ChatContextType | undefined>(undefined);
 
 
 export const ChatProvider = ({ children }) => {
-  const [model, _setModel] = useState<ModelOptions>("ollama/deepseek-r1:8b");
+  const [model, _setModel] = useState<ModelOptions>("ollama/qwen3");
   const [apiKey, _setApiKey] = useState<string>("");
 
   // on mount: load saved settings

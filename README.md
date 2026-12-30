@@ -36,9 +36,9 @@ If you want to use OpenAI, Gemini, or Anthropic models, enter your API key in th
 ## 🖥 Use Local Models with Ollama
 Install Ollama and pull the default model:
 ```bash
-ollama pull deepseek-r1:8b
+ollama pull qwen3
 ```
-If you previously selected another model, choose DeepSeek R1 8B from the model dropdown.
+If you previously selected another model, choose Qwen 3 from the model dropdown.
 
 ---
 

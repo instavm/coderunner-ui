@@ -9,7 +9,6 @@ import {
 } from "./ui/select";
 
 const modelOptionsAndLabels: Partial<Record<ModelOptions, string>> = {
-  "ollama/deepseek-r1:8b": "DeepSeek R1 8B",
   "ollama/llama3.1:8b": "Llama 3.1 8B",
   "ollama/llama4:latest": "Llama 4 Latest",
   "ollama/qwen3": "Qwen 3",
