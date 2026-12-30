@@ -34,11 +34,11 @@ If you want to use OpenAI, Gemini, or Anthropic models, enter your API key in th
 ---
 
 ## 🖥 Use Local Models with Ollama
-Install and pull a model:
+Install Ollama and pull the default model:
 ```bash
-ollama pull llama3.1:8b
+ollama pull qwen3
 ```
-Select it from the model dropdown in the UI.
+If you previously selected another model, choose Qwen 3 from the model dropdown.
 
 ---
 
