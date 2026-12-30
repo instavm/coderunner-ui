@@ -47,6 +47,7 @@ dump(body);
 
   const response = await fetch(`${baseUrl}/api/chat`, {
     method: "POST",
+    signal: req.signal,
     headers: {
       "Content-Type": "application/json",
       "X-Selected-Model": model,
